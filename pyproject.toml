@@ -1,0 +1,22 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optimark-sdk"
+version = "0.1.0"
+description = "A Python SDK for Spark performance, data quality, and resource optimization"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+spark = ["pyspark>=3.5,<4.0"]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
