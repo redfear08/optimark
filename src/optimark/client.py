@@ -1,7 +1,7 @@
 from typing import Any
 
 from .config import OptimarkConfig
-from .session import validate_spark_session
+from .spark.validator import validate_spark_environment
 
 
 class OptimarkClient:
@@ -12,6 +12,6 @@ class OptimarkClient:
         spark_session: Any,
         config: OptimarkConfig | None = None,
     ) -> None:
-        # self.spark_session = spark_session
+        self.spark_environment = validate_spark_environment(spark_session)
+        self.spark_session = spark_session
         self.config = config if config is not None else OptimarkConfig()
-        self.spark_session = validate_spark_session(spark_session)
