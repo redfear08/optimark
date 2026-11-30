@@ -7,8 +7,21 @@ build-backend = "setuptools.build_meta"
 name = "optimark-sdk"
 version = "0.1.0"
 description = "A Python SDK for Spark performance, data quality, and resource optimization"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.13"
+readme = "README.md"
 dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Repository = "https://github.com/redfear08/optimark.git"
+Issues = "https://github.com/redfear08/optimark/issues"
 
 [project.optional-dependencies]
 spark = ["pyspark>=3.5,<4.0"]
@@ -20,3 +33,16 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires a supported local Spark/JVM runtime"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["F401"]

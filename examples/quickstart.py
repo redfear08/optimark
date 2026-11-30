@@ -19,3 +19,24 @@ def run_with_optimark(
     client = create_client(spark_session=spark_session, config=config)
     with Monitor(client):
         job(spark_session)
+
+
+def main() -> None:
+    """Run a small local Spark job with Optimark attached."""
+    try:
+        from pyspark.sql import SparkSession
+    except ImportError as exc:
+        raise SystemExit('Install the Spark extra with: python -m pip install "optimark-sdk[spark]"') from exc
+
+    spark = SparkSession.builder.appName("optimark-quickstart").getOrCreate()
+    try:
+        run_with_optimark(
+            spark,
+            lambda session: session.range(1000).selectExpr("id % 10 AS bucket").groupBy("bucket").count().show(),
+        )
+    finally:
+        spark.stop()
+
+
+if __name__ == "__main__":
+    main()

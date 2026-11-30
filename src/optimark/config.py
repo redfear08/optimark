@@ -146,6 +146,7 @@ class OutputConfig:
 class CollectionConfig:
     event_log_path: str | None = None
     spark_rest_url: str | None = None
+    application_id: str | None = None
 
     def __post_init__(self) -> None:
         if self.event_log_path is not None:
@@ -159,6 +160,12 @@ class CollectionConfig:
                 raise TypeError("spark_rest_url must be a string or None")
             if not self.spark_rest_url.strip():
                 raise ValueError("spark_rest_url must not be empty")
+
+        if self.application_id is not None:
+            if not isinstance(self.application_id, str):
+                raise TypeError("application_id must be a string or None")
+            if not self.application_id.strip():
+                raise ValueError("application_id must not be empty")
 
 
 @dataclass(frozen=True)

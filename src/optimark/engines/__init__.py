@@ -42,6 +42,8 @@ from .resources import (
 )
 from ..recommendations import Recommendation, RecommendationEngine, RecommendationResult
 from ..reporting import HtmlReport, JsonReport, ReportExporter, ReportSummary
+from ..adapters import AdapterCapability, AdapterResult, EnvironmentAdapter, LocalAdapter, GlueAdapter, DatabricksAdapter
+from ..compatibility import CompatibilityCheck, CompatibilityReport, check_compatibility, detect_spark_features
 
 __all__ = [
     "Finding",
@@ -85,4 +87,14 @@ __all__ = [
     "HtmlReport",
     "ReportSummary",
     "ReportExporter",
+    "AdapterCapability",
+    "AdapterResult",
+    "EnvironmentAdapter",
+    "LocalAdapter",
+    "GlueAdapter",
+    "DatabricksAdapter",
+    "CompatibilityCheck",
+    "CompatibilityReport",
+    "check_compatibility",
+    "detect_spark_features",
 ]
