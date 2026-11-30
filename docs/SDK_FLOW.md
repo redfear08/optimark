@@ -202,6 +202,6 @@ flowchart LR
 | Python support range wider than tested matrix | Closed | Package metadata declares `>=3.10,<3.13`, matching CI's 3.10–3.12 matrix. |
 | Live vendor integrations unavailable | External validation pending | Glue and Databricks adapters expose metadata/callback contracts only. Real AWS/Databricks API validation needs configured vendor accounts/permissions and is not represented as complete. |
 | License and package-index release policy absent | User decision pending | No license terms were selected. The tag workflow creates GitHub Release artifacts and intentionally does not publish to PyPI; licensing and release ownership need to be established first. |
-| Hosted GitHub Actions not exercised | Pending remote run | Local CI-equivalent checks passed; these workflow edits still need a GitHub push/run to verify hosted execution. |
+| Hosted GitHub Actions not exercised | CI passed | The pushed `main` commit passed [GitHub Actions CI run 46375879009](https://github.com/redfear08/optimark/actions/runs/46375879009). A tagged release workflow was not triggered because no release tag was created. |
 
 Local verification on Python 3.12.10 and Java 17: 22 tests passed, including the local Spark integration and `OptimarkClient.analyze()` on Spark; aggregate coverage was 76.55%; Ruff, wheel/sdist build, Twine metadata validation, and `git diff --check` passed. The host's default Java 19 is outside the SDK's declared Spark 3.5 range, so integration verification explicitly selected Java 17.
