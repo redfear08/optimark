@@ -18,7 +18,7 @@ This microbenchmark measures only Python-side analysis. It excludes Spark action
 - Glue and Databricks metadata paths are fixture-tested; run a representative environment check before relying on vendor-specific fields.
 - Telemetry provider callbacks are owned by the application and must respect its credentials and permission boundaries.
 - Recommendations are diagnostic and advisory. Optimark does not mutate Spark settings or rerun workloads.
-- This repository does not yet define license terms or publish packages to a package index.
+- The PyPI Trusted Publishing workflow is prepared but opt-in. License terms and PyPI/GitHub publisher setup must be completed before the first public package release.
 
 ## Tagged GitHub release
 
@@ -26,5 +26,7 @@ This microbenchmark measures only Python-side analysis. It excludes Spark action
 2. Commit and push the version change to the default branch.
 3. Create and push a matching version tag, for example `git tag v0.1.1` followed by `git push <remote> v0.1.1`.
 4. The tag workflow checks that the tag matches the project version, reruns tests/lint, builds wheel and source distributions, checks the artifacts, and attaches them to a GitHub Release.
+5. To enable PyPI publication, first choose and add the project license, create/configure a PyPI Trusted Publisher for owner `redfear08`, repository `optimark`, workflow `.github/workflows/release.yml`, and environment `pypi`. In GitHub repository settings, create the `pypi` environment and require approval from a maintainer before deployment.
+6. Add the repository Actions variable `OPTIMARK_PUBLISH_TO_PYPI` with value `true`. Until that variable is set, the PyPI job is skipped. A matching `v<version>` tag then runs the shared tests/build and publishes the already-checked distributions through PyPI Trusted Publishing; no API token is stored in GitHub.
 
-The workflow does not publish to PyPI. Add trusted publishing only after package ownership, credentials, release policy, and license terms are configured.
+Before enabling the PyPI job, test a fresh version on TestPyPI with `python -m build`, `python -m twine check dist/*`, and `python -m twine upload --repository testpypi dist/*`. PyPI Trusted Publishing is recommended over long-lived upload tokens.
